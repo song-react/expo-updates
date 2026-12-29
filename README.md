@@ -1,6 +1,6 @@
 # @song-react/expo-updates
 
-适用于 **Expo 57 / React Native 0.86 / iOS** 的轻量热更新库，不依赖 `expo-updates`。
+适用于 **Expo 57–58 / React Native 0.86–0.88 / iOS** 的轻量热更新库，不依赖 `expo-updates`。
 
 检查和下载由 JS 主动发起；按 `createdAt` 判断新包，每下载一个文件校验一次 SHA-256，全部成功后才允许切换。原生层保存更新并复用 Expo 的 reload 能力，后续冷启动继续运行已启用的包。
 
@@ -17,7 +17,7 @@ bunx expo install expo-file-system expo-application
 
 `UpdatesReactDelegateHandler.m` 使用 Objective-C runtime 动态创建 Expo 处理器，插件自动复制 OC 源码和头文件并接入 Swift 桥接头。Swift 适配基类通过 `dynamic` 将 Expo 的 Swift 方法调用转到 OC 实现；Debug 使用 Metro，Release 每次调用都读取当前更新包地址。
 
-仅验证了 Expo 57。依赖 Expo Modules 的原生项目可使用，Expo Go 无法加载这个自定义模块。Debug 继续使用 Metro，完整更新流程需要 Release 包。
+原仓库验证过 Expo 57；本 fork 已通过 Expo 58 iOS Simulator Debug 构建。依赖 Expo Modules 的原生项目可使用，Expo Go 无法加载这个自定义模块。Debug 继续使用 Metro，完整更新流程需要 Release 包。
 
 ## 服务与 API
 
