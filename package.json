@@ -1,5 +1,5 @@
 {
-  "name": "@song-react/custom-expo-updates",
+  "name": "@song-react/expo-updates",
   "version": "1.0.0",
   "main": "lib/index.js",
   "scripts": {

@@ -1,4 +1,4 @@
-# @song-react/custom-expo-updates
+# @song-react/expo-updates
 
 适用于 **Expo 57 / React Native 0.86 / iOS** 的轻量热更新库，不依赖 `expo-updates`。
 
@@ -7,15 +7,15 @@
 ## 接入
 
 ```sh
-bun add github:song-react/custom-expo-updates
+bun add github:song-react/expo-updates
 bunx expo install expo-file-system expo-application
 ```
 
-在 `app.config.ts` 的 `plugins` 中加入 `'@song-react/custom-expo-updates'`，然后执行 `bunx expo prebuild --platform ios` 并重新构建原生 App。库通过 config plugin 注册原生模块；不要同时注册旧的 `@app/updates` 插件。
+在 `app.config.ts` 的 `plugins` 中加入 `'@song-react/expo-updates'`，然后执行 `bunx expo prebuild --platform ios` 并重新构建原生 App。库通过 config plugin 注册原生模块；不要同时注册旧的 `@app/updates` 插件。
 
-原生模块名为 `upt`，Swift 入口类型为 `Upt`，内部类型和成员使用短名称，源码为 `Upt.swift` 和 `UptProvider.swift`。从旧命名版本升级时，执行 `bunx expo prebuild --clean --platform ios` 清除旧源码引用，再重新构建原生 App；该改动不能仅通过 OTA 下发。
+原生模块名为 `Updates`，Swift 源码为 `Updates.swift` 和 `UpdatesProvider.swift`。从旧命名版本升级时，执行 `bunx expo prebuild --clean --platform ios` 清除旧源码引用，再重新构建原生 App；该改动不能仅通过 OTA 下发。
 
-`Upt.m` 使用 Objective-C runtime 动态创建 `UptReactDelegateHandler`，插件自动复制 OC 源码和头文件并接入 Swift 桥接头。Swift 仅保留 `UptDelegate` 适配基类，通过 `dynamic` 将 Expo 的 Swift 方法调用转到 OC 实现；Debug 使用 Metro，Release 每次调用都读取当前更新包地址。
+`UpdatesReactDelegateHandler.m` 使用 Objective-C runtime 动态创建 Expo 处理器，插件自动复制 OC 源码和头文件并接入 Swift 桥接头。Swift 适配基类通过 `dynamic` 将 Expo 的 Swift 方法调用转到 OC 实现；Debug 使用 Metro，Release 每次调用都读取当前更新包地址。
 
 仅验证了 Expo 57。依赖 Expo Modules 的原生项目可使用，Expo Go 无法加载这个自定义模块。Debug 继续使用 Metro，完整更新流程需要 Release 包。
 
@@ -24,7 +24,7 @@ bunx expo install expo-file-system expo-application
 固定请求 `http://localhost:3000/api/manifest`，兼容 [custom-expo-updates-server](https://github.com/expo/custom-expo-updates-server) 的 JSON / multipart manifest。业务项目需要在检查前准备本地代理，例如通过 `react-native-gcd-webserver` 把 localhost 映射到当前更新线路；库不包含线路选择、弹窗或等待天数。
 
 ```ts
-import Updates from '@song-react/custom-expo-updates';
+import Updates from '@song-react/expo-updates';
 
 const result = await Updates.checkForUpdateAsync();
 if (result.isAvailable) {

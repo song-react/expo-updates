@@ -1,26 +1,25 @@
 internal import ExpoModulesCore
 import Foundation
 
-// Expo 从 Swift 调用该方法，需要 dynamic 将调用转到 OC 动态子类。
-private class U4: ExpoReactDelegateHandler {
+private class UpdatesReactDelegateBase: ExpoReactDelegateHandler {
   override dynamic func bundleURL(reactDelegate: ExpoReactDelegate) -> URL? { nil }
 }
 
 @objc(ExpoModulesProvider)
 internal final class ExpoModulesProvider: ExpoBaseModulesProvider {
   override func getModuleClasses() -> [ExpoModuleTupleType] {
-    super.getModuleClasses() + [(module: Upt.self, name: nil)]
+    super.getModuleClasses() + [(module: Updates.self, name: nil)]
   }
 
   override func getReactDelegateHandlers() -> [ExpoReactDelegateHandlerTupleType] {
     super.getReactDelegateHandlers() + [
       (
-        packageName: UptF0(16),
-        handler: UptF1(U4.self) {
+        packageName: "updates",
+        handler: UpdatesCreateReactDelegateHandler(UpdatesReactDelegateBase.self) {
           #if DEBUG
             return nil
           #else
-            return Upt.f0()
+            return Updates.bundleURL()
           #endif
         } as! ExpoReactDelegateHandler.Type
       )
